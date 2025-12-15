@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watermark Wizard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <h1>Watermark Wizard</h1>
+    <p class="subtitle">Add text or image watermarks to your videos</p>
+  </header>
+
+  <main class="layout">
+    <aside class="controls" aria-label="Watermark controls">
+      <form class="form" id="wm-form">
+
+        <fieldset class="card">
+          <legend>1) Source Video</legend>
+          <div class="field">
+            <label for="video-file">Upload video</label>
+            <input type="file" id="video-file" accept="video/mp4,video/webm,video/*" />
+          </div>
+          <div class="dropzone" id="drop-video" aria-label="Drop video here">
+            <span>Drag & drop video here</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>2) Watermark Type</legend>
+          <div class="field field-inline">
+            <input type="radio" name="wm-type" id="wm-text-type" value="text" checked />
+            <label for="wm-text-type">Text</label>
+
+            <input type="radio" name="wm-type" id="wm-image-type" value="image" />
+            <label for="wm-image-type">Image</label>
+          </div>
+
+          <div class="stack" data-panel="text">
+            <div class="field">
+              <label for="wm-text">Text</label>
+              <input type="text" id="wm-text" placeholder="YourName" />
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="wm-font">Font</label>
+                <select id="wm-font">
+                  <option>Inter</option>
+                  <option>Arial</option>
+                  <option>Georgia</option>
+                  <option>Courier New</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wm-weight">Weight</label>
+                <select id="wm-weight">
+                  <option value="400">Regular</option>
+                  <option value="600" selected>Semi-bold</option>
+                  <option value="700">Bold</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="wm-size">Size (px)</label>
+                <input type="number" id="wm-size" min="8" max="200" value="24" />
+              </div>
+              <div class="field">
+                <label for="wm-color">Color</label>
+                <input type="color" id="wm-color" value="#ffffff" />
+              </div>
+              <div class="field">
+                <label for="wm-outline">Outline</label>
+                <select id="wm-outline">
+                  <option value="none" selected>None</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack" data-panel="image" hidden>
+            <div class="field">
+              <label for="wm-image">Upload watermark image (PNG recommended)</label>
+              <input type="file" id="wm-image" accept="image/*" />
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="wm-img-scale">Scale (%)</label>
+                <input type="number" id="wm-img-scale" min="5" max="400" value="30" />
+              </div>
+              <div class="field">
+                <label for="wm-img-keep-ratio">Keep ratio</label>
+                <input type="checkbox" id="wm-img-keep-ratio" checked />
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>3) Position & Style</legend>
+          <div class="grid-3">
+            <div class="field">
+              <label for="wm-opacity">Opacity</label>
+              <input type="range" id="wm-opacity" min="0" max="100" value="60" />
+            </div>
+            <div class="field">
+              <label for="wm-rotation">Rotation (°)</label>
+              <input type="number" id="wm-rotation" min="-180" max="180" value="0" />
+            </div>
+            <div class="field">
+              <label for="wm-padding">Padding (px)</label>
+              <input type="number" id="wm-padding" min="0" max="200" value="16" />
+            </div>
+          </div>
+
+          <div class="pos-grid" role="radiogroup" aria-label="Watermark position">
+            <input type="radio" name="wm-pos" id="pos-1-1" value="top-left" />
+            <label for="pos-1-1" aria-label="Top left"></label>
+
+            <input type="radio" name="wm-pos" id="pos-1-2" value="top-center" />
+            <label for="pos-1-2" aria-label="Top center"></label>
+
+            <input type="radio" name="wm-pos" id="pos-1-3" value="top-right" />
+            <label for="pos-1-3" aria-label="Top right"></label>
+
+            <input type="radio" name="wm-pos" id="pos-2-1" value="middle-left" />
+            <label for="pos-2-1" aria-label="Middle left"></label>
+
+            <input type="radio" name="wm-pos" id="pos-2-2" value="middle-center" checked />
+            <label for="pos-2-2" aria-label="Middle center"></label>
+
+            <input type="radio" name="wm-pos" id="pos-2-3" value="middle-right" />
+            <label for="pos-2-3" aria-label="Middle right"></label>
+
+            <input type="radio" name="wm-pos" id="pos-3-1" value="bottom-left" />
+            <label for="pos-3-1" aria-label="Bottom left"></label>
+
+            <input type="radio" name="wm-pos" id="pos-3-2" value="bottom-center" />
+            <label for="pos-3-2" aria-label="Bottom center"></label>
+
+            <input type="radio" name="wm-pos" id="pos-3-3" value="bottom-right" />
+            <label for="pos-3-3" aria-label="Bottom right"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>4) Audio</legend>
+          <div class="field">
+            <label><input id="keep-audio" type="checkbox" checked /> Keep original video audio</label>
+          </div>
+          <div class="field">
+            <label for="video-volume">Video volume</label>
+            <input id="video-volume" type="range" min="0" max="100" value="100" />
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>5) Export</legend>
+          <div class="grid-3">
+            <div class="field">
+              <label for="export-format">Format</label>
+              <select id="export-format" disabled>
+                <option>WebM</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="export-quality">Quality</label>
+              <select id="export-quality">
+                <option value="high" selected>High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="export-fps">FPS</label>
+              <input type="number" id="export-fps" min="10" max="60" value="30" />
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-export" type="button" disabled>
+            Export Watermarked Video
+          </button>
+          <p class="hint">Exports WebM (VP9 + Opus). Load a video to enable export.</p>
+        </fieldset>
+
+      </form>
+    </aside>
+
+    <section class="preview" aria-label="Preview">
+      <div class="player">
+        <video id="video" controls playsinline></video>
+
+        <div class="watermark" id="wm-overlay" aria-hidden="true">
+          <span id="wm-overlay-text">YourName</span>
+          <img id="wm-overlay-img" alt="" hidden />
+        </div>
+
+        <div class="safe-guide" aria-hidden="true"></div>
+      </div>
+      <p class="hint">
+        The watermark preview appears over the video. Export burns it into the final file.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Multimedia Project Watermark Wizard</small>
+  </footer>
+
+  <canvas id="render-canvas" style="display:none;"></canvas>
+
+  <script src="canvas.js" defer></script>
+</body>
+</html>
