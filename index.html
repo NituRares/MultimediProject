@@ -1,68 +1,51 @@
-<!-- standard mode and the language we are using -->
-
 <!doctype html>
 <html lang="en">
-
-<!--head + body-->
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Watermark Wizard</title>
-  <link rel="stylesheet" href="styles.css" /> <!--the link for the style.css file-->
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<!--the body of the project where we have the header the main and the footer-->
-
-
-
-
-
 
 <body>
-
-    <!--the header of the project => here we put the title of the project and the subtitle which suggests what the user should do-->
   <header class="site-header">
     <h1>Watermark Wizard</h1>
     <p class="subtitle">Add text or image watermarks to your videos</p>
   </header>
 
-  <!--here starts the main layout-->
   <main class="layout">
-    <!-- controls -->
-    <aside class="controls" aria-label="Watermark controls"> <!--we have put the inputs on the side to have the visual representation on the other side(selection)-->
+    <aside class="controls" aria-label="Watermark controls">
       <form class="form" id="wm-form">
-        <!-- video -->
-        <fieldset class="card"> <!--the first field which allows the user to choose any video-->
-          <legend>1) Source Video</legend> <!--subtitle(legend)-->
-          <div class="field"><!--we add a field for uploafing-->
-            <label for="video-file">Upload video</label> 
-            <input type="file" id="video-file" accept="video/*" /> <!--accepts only videos-->
+
+        <fieldset class="card">
+          <legend>1) Source Video</legend>
+          <div class="field">
+            <label for="video-file">Upload video</label>
+            <input type="file" id="video-file" accept="video/mp4,video/webm,video/*" />
           </div>
-            <!--her is the drag and drop-->
           <div class="dropzone" id="drop-video" aria-label="Drop video here">
             <span>Drag & drop video here</span>
           </div>
         </fieldset>
 
-        <!-- watermark type -->
         <fieldset class="card">
           <legend>2) Watermark Type</legend>
-          <div class="field field-inline"> <!--we have two fields one next to the other-->
+          <div class="field field-inline">
             <input type="radio" name="wm-type" id="wm-text-type" value="text" checked />
-            <label for="wm-text-type">Text</label> <!--text option-->
+            <label for="wm-text-type">Text</label>
+
             <input type="radio" name="wm-type" id="wm-image-type" value="image" />
-            <label for="wm-image-type">Image</label> <!--image option-->
+            <label for="wm-image-type">Image</label>
           </div>
 
-          <!-- text options -->
-           <!--we took each option and add some propreties-->
-          <div class="stack" data-panel="text"> <!--we chose the stack for the text data-panel-->
+          <div class="stack" data-panel="text">
             <div class="field">
               <label for="wm-text">Text</label>
               <input type="text" id="wm-text" placeholder="YourName" />
             </div>
 
-            <div class="grid-2"> <!--here we have the font and the weight options-->
-              <div class="field"> <!--font-->
+            <div class="grid-2">
+              <div class="field">
                 <label for="wm-font">Font</label>
                 <select id="wm-font">
                   <option>Inter</option>
@@ -71,32 +54,29 @@
                   <option>Courier New</option>
                 </select>
               </div>
-              <div class="field"> <!--weight-->
+              <div class="field">
                 <label for="wm-weight">Weight</label>
                 <select id="wm-weight">
                   <option value="400">Regular</option>
-                  <option value="600">Semi-bold</option>
+                  <option value="600" selected>Semi-bold</option>
                   <option value="700">Bold</option>
                 </select>
               </div>
             </div>
 
-
-            <div class="grid-3"> <!--size + color + outline-->
-              <div class="field"> <!--size-->
+            <div class="grid-3">
+              <div class="field">
                 <label for="wm-size">Size (px)</label>
                 <input type="number" id="wm-size" min="8" max="200" value="24" />
               </div>
-
-              <div class="field"> <!--color-->
+              <div class="field">
                 <label for="wm-color">Color</label>
                 <input type="color" id="wm-color" value="#ffffff" />
               </div>
-
-              <div class="field"> <!--outline-->
+              <div class="field">
                 <label for="wm-outline">Outline</label>
                 <select id="wm-outline">
-                  <option value="none">None</option>
+                  <option value="none" selected>None</option>
                   <option value="light">Light</option>
                   <option value="dark">Dark</option>
                 </select>
@@ -104,17 +84,15 @@
             </div>
           </div>
 
-          <!-- image options -->
-          <div class="stack" data-panel="image">
+          <div class="stack" data-panel="image" hidden>
             <div class="field">
               <label for="wm-image">Upload watermark image (PNG recommended)</label>
               <input type="file" id="wm-image" accept="image/*" />
             </div>
-
-            <div class="grid-3"> <!--Scale of the image-->
+            <div class="grid-3">
               <div class="field">
                 <label for="wm-img-scale">Scale (%)</label>
-                <input type="number" id="wm-img-scale" min="5" max="200" value="30" />
+                <input type="number" id="wm-img-scale" min="5" max="400" value="30" />
               </div>
               <div class="field">
                 <label for="wm-img-keep-ratio">Keep ratio</label>
@@ -124,26 +102,23 @@
           </div>
         </fieldset>
 
-        <!-- positioning -->
         <fieldset class="card">
           <legend>3) Position & Style</legend>
-
-          <div class="grid-3"> <!--to present the options-->
-            <div class="field"> <!--opacity-->
+          <div class="grid-3">
+            <div class="field">
               <label for="wm-opacity">Opacity</label>
               <input type="range" id="wm-opacity" min="0" max="100" value="60" />
             </div>
-            <div class="field"> <!--rotation-->
+            <div class="field">
               <label for="wm-rotation">Rotation (°)</label>
               <input type="number" id="wm-rotation" min="-180" max="180" value="0" />
             </div>
-            <div class="field"> <!--padding-->
+            <div class="field">
               <label for="wm-padding">Padding (px)</label>
               <input type="number" id="wm-padding" min="0" max="200" value="16" />
             </div>
           </div>
 
-          <!-- 3x3 position selector -->
           <div class="pos-grid" role="radiogroup" aria-label="Watermark position">
             <input type="radio" name="wm-pos" id="pos-1-1" value="top-left" />
             <label for="pos-1-1" aria-label="Top left"></label>
@@ -157,7 +132,7 @@
             <input type="radio" name="wm-pos" id="pos-2-1" value="middle-left" />
             <label for="pos-2-1" aria-label="Middle left"></label>
 
-            <input type="radio" name="wm-pos" id="pos-2-2" value="middle-center" checked /> <!--default-->
+            <input type="radio" name="wm-pos" id="pos-2-2" value="middle-center" checked />
             <label for="pos-2-2" aria-label="Middle center"></label>
 
             <input type="radio" name="wm-pos" id="pos-2-3" value="middle-right" />
@@ -172,76 +147,73 @@
             <input type="radio" name="wm-pos" id="pos-3-3" value="bottom-right" />
             <label for="pos-3-3" aria-label="Bottom right"></label>
           </div>
-
         </fieldset>
 
-        <!-- export -->
         <fieldset class="card">
-          <legend>4) Export</legend>
+          <legend>4) Audio</legend>
+          <div class="field">
+            <label><input id="keep-audio" type="checkbox" checked /> Keep original video audio</label>
+          </div>
+          <div class="field">
+            <label for="video-volume">Video volume</label>
+            <input id="video-volume" type="range" min="0" max="100" value="100" />
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>5) Export</legend>
           <div class="grid-3">
-            <div class="field"> <!--export format in webm-->
+            <div class="field">
               <label for="export-format">Format</label>
-              <select id="export-format">
+              <select id="export-format" disabled>
                 <option>WebM</option>
               </select>
             </div>
             <div class="field">
-              <label for="export-quality">Quality</label> <!--quality of the video-->
+              <label for="export-quality">Quality</label>
               <select id="export-quality">
-                <option value="high">High</option>
+                <option value="high" selected>High</option>
                 <option value="medium">Medium</option>
                 <option value="low">Low</option>
               </select>
             </div>
-            <div class="field"> <!--frames per second-->
+            <div class="field">
               <label for="export-fps">FPS</label>
               <input type="number" id="export-fps" min="10" max="60" value="30" />
             </div>
           </div>
-
           <button class="btn btn-primary" id="btn-export" type="button" disabled>
             Export Watermarked Video
           </button>
+          <p class="hint">Exports WebM (VP9 + Opus). Load a video to enable export.</p>
         </fieldset>
+
       </form>
     </aside>
 
-    <!-- preview -->
-     <!--to have the video options above-->
     <section class="preview" aria-label="Preview">
       <div class="player">
         <video id="video" controls playsinline></video>
 
-        <!--live watermark overlay-->
         <div class="watermark" id="wm-overlay" aria-hidden="true">
           <span id="wm-overlay-text">YourName</span>
           <img id="wm-overlay-img" alt="" hidden />
         </div>
 
-        <!--safe margins-->
-        <!--this helps the user to have the watermarks on the video-->
         <div class="safe-guide" aria-hidden="true"></div>
       </div>
-
-      <p class="hint"> <!--here we added a hint for the user in order to use the watermarks-->
-        Load a video to enable export. The watermark preview appears over the video.
+      <p class="hint">
+        The watermark preview appears over the video. Export burns it into the final file.
       </p>
     </section>
   </main>
 
-  <!--the footer with the title-->
   <footer class="site-footer">
     <small>Multimedia Project Watermark Wizard</small>
   </footer>
 
-<!-- Hidden canvas for rendering/export -->
-<canvas id="render-canvas" style="display:none;"></canvas>
+  <canvas id="render-canvas" style="display:none;"></canvas>
 
-<!-- Stage 2 logic -->
-<script src="canvas.js" defer></script>
-
-
+  <script src="canvas.js" defer></script>
 </body>
-
-
 </html>
